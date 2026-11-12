@@ -178,9 +178,13 @@ class ChatService:
 
         # 1. 领取轮次
         # a) 定义领取轮次的SQL语句
-        stmt = select(ConversationTurn).where(
-            ConversationTurn.status == TurnStatus.COLLECTING,
-            ConversationTurn.collect_until <= get_utcnow()
+        stmt = (
+            select(ConversationTurn)
+            .where(
+                ConversationTurn.status == TurnStatus.COLLECTING,
+                ConversationTurn.collect_until <= get_utcnow(),
+            )
+            .order_by(ConversationTurn.collect_until)
         )
         # b) 执行SQL语句
         claimed_turn = await self._session.scalar(stmt)

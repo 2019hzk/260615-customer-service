@@ -1,6 +1,6 @@
 from typing import Any
 
-from fastapi import APIRouter,status
+from fastapi import APIRouter, status
 
 from atguigu.app.dependencies import ChatServiceDep, UserDep
 from atguigu.app.schemas import ChatMessageRequest
@@ -8,7 +8,7 @@ from atguigu.app.schemas import ChatMessageRequest
 router = APIRouter(prefix="/api/v1", tags=["聊天路由、发送聊天消息、历史对话加载"])
 
 
-@router.post("/chat/messages",status_code=status.HTTP_204_NO_CONTENT)
+@router.post("/chat/messages", status_code=status.HTTP_204_NO_CONTENT)
 async def process_chat_message_endpoint(
         payload: ChatMessageRequest,
         service: ChatServiceDep,
